@@ -5,5 +5,5 @@ def recalibrate_after_downsampling(p: list, negative_keep_rate: float) -> np.nda
     Returns the corrected probabilities for a model trained after keeping only a fraction of the negatives.
     """
     p = np.array(p)
-    q = np.where(p.any()!=0 or p.any()!=1, p / (p + (1-p)/negative_keep_rate), p)
-    return q
+    return np.where(p.any()!=0 or p.any()!=1, p / (p + (1-p)/negative_keep_rate), p)
+    

@@ -1,21 +1,16 @@
-import numpy as np
 from collections import Counter
+import numpy as np
 
-def mean_median_mode(x):
+def mean_median_mode(x: list) -> dict:
     """
-    Compute mean, median, and mode.
+    Returns a dictionary with mean, median, and mode.
     """
     # Write code here
-    x.sort()
-    C = Counter(x)
-
-    modes = []
-    for k,v in C.items():
-        if v == max(C.values()):
-            modes.append(k)
-
-    mode = min(modes)
+    x = sorted(x)
+    freq = Counter(x)
+    min_key = []
+    for key, val in freq.items():
+        if val==max(freq.values()):
+            min_key.append(key)
+    return {"mean":np.mean(x), "median":np.median(x), "mode":min(min_key)}
     
-    x = np.array(x)
-    mean, median = np.mean(x), np.median(x)
-    return mean, median, mode

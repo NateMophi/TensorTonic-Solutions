@@ -1,10 +1,11 @@
 import numpy as np
-def ridge_regression(X, y, lam):
+
+def ridge_regression(X: list, y: list, lam: float) -> list:
     """
-    Compute ridge regression weights using the closed-form solution.
+    Returns the ridge-regression weight vector.
     """
     # Write code here
-    X, y = np.array(X), np.array(y)
-    rows, cols = X.shape
-    w = np.linalg.inv(X.T @ X + lam * np.eye(cols)) @ X.T@y
-    return w
+    X = np.array(X)
+    y = np.array(y)
+    n_samples, n_features = X.shape
+    return np.linalg.inv(X.T@X + lam*np.eye(n_features)) @ X.T@y
